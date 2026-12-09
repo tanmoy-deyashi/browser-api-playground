@@ -12,12 +12,21 @@ import LocalStoragePage from "../pages/LocalStorage/index.jsx";
 import SessionStoragePage from "../pages/SessionStorage/index.jsx";
 import CookiesPage from "../pages/Cookies/index.jsx";
 
+import IndexedDBPage from "../pages/IndexedDB/index.jsx";
+import CacheStoragePage from "../pages/CacheStorage/index.jsx";
+import HttpOnlyCookiesPage from "../pages/HttpOnlyCookies/index.jsx";
+import AuthenticationPage from "../pages/Authentication/index.jsx";
+
 import { navigationItems } from "../config/navigation.js";
 
 const pageComponents = {
     "/local-storage": LocalStoragePage,
     "/session-storage": SessionStoragePage,
     "/cookies": CookiesPage,
+    "/indexed-db": IndexedDBPage,
+    "/cache-storage": CacheStoragePage,
+    "/http-only-cookies": HttpOnlyCookiesPage,
+    "/authentication": AuthenticationPage,
 };
 
 export default function AppRoutes() {

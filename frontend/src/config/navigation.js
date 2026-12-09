@@ -20,6 +20,8 @@ import AssessmentOutlined from "@mui/icons-material/AssessmentOutlined";
 import SecurityOutlined from "@mui/icons-material/SecurityOutlined";
 import ExtensionOutlined from "@mui/icons-material/ExtensionOutlined";
 import CampaignOutlined from "@mui/icons-material/CampaignOutlined";
+import LockOutlined from "@mui/icons-material/LockOutlined";
+import LoginOutlined from "@mui/icons-material/LoginOutlined";
 
 export const navigation = [
     {
@@ -77,6 +79,25 @@ export const navigation = [
                 path: "/extension-storage",
                 icon: ExtensionOutlined,
                 description: "Storage APIs for browser extensions.",
+            },
+        ],
+    },
+    {
+        title: "Authentication & Sessions",
+        items: [
+            {
+                name: "HttpOnly Cookies",
+                path: "/http-only-cookies",
+                icon: LockOutlined,
+                description:
+                    "Server-side cookies and JavaScript access restrictions.",
+            },
+            {
+                name: "Cookie Authentication",
+                path: "/authentication",
+                icon: LoginOutlined,
+                description:
+                    "Login, logout and server-side session authentication.",
             },
         ],
     },
