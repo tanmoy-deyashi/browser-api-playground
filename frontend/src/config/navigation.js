@@ -22,6 +22,11 @@ import ExtensionOutlined from "@mui/icons-material/ExtensionOutlined";
 import CampaignOutlined from "@mui/icons-material/CampaignOutlined";
 import LockOutlined from "@mui/icons-material/LockOutlined";
 import LoginOutlined from "@mui/icons-material/LoginOutlined";
+import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
+import SettingsApplicationsOutlinedIcon from "@mui/icons-material/SettingsApplicationsOutlined";
+import SyncOutlinedIcon from "@mui/icons-material/SyncOutlined";
+import CloudDownloadOutlinedIcon from "@mui/icons-material/CloudDownloadOutlined";
+import UpdateOutlinedIcon from "@mui/icons-material/UpdateOutlined";
 
 export const navigation = [
     {
@@ -107,13 +112,13 @@ export const navigation = [
             {
                 name: "Manifest",
                 path: "/manifest",
-                icon: InstallDesktopOutlined,
+                icon: DescriptionOutlinedIcon,
                 description: "Progressive Web App configuration.",
             },
             {
                 name: "Service Workers",
                 path: "/service-workers",
-                icon: MemoryOutlined,
+                icon: SettingsApplicationsOutlinedIcon,
                 description: "Background scripts and offline support.",
             },
             {
@@ -125,21 +130,21 @@ export const navigation = [
             {
                 name: "Background Sync",
                 path: "/background-sync",
-                icon: SyncOutlined,
-                description: "Synchronize pending offline operations.",
+                icon: SyncOutlinedIcon,
+                description: "Queue offline requests and synchronize data."
             },
             {
                 name: "Background Fetch",
                 path: "/background-fetch",
-                icon: DownloadOutlined,
-                description: "Background network downloads.",
+                icon: CloudDownloadOutlinedIcon,
+                description: "Manage browser-controlled background downloads."
             },
             {
                 name: "Periodic Sync",
                 path: "/periodic-sync",
-                icon: UpdateOutlined,
-                description: "Periodic background synchronization.",
-            },
+                icon: UpdateOutlinedIcon,
+                description: "Refresh application data periodically."
+            }
         ],
     },
     {

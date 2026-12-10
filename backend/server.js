@@ -10,6 +10,7 @@ const {
 const authRoutes = require("./routes/authRoutes");
 const cookieRoutes = require("./routes/cookieRoutes");
 const demoRoutes = require("./routes/demoRoutes");
+const backgroundRoutes = require("./routes/backgroundRoutes");
 
 const app = express();
 
@@ -20,9 +21,18 @@ app.disable("x-powered-by");
 
 app.use(helmet());
 
+const ALLOWED_ORIGINS = new Set([
+    "http://localhost:5173",
+    "http://localhost:4173"
+]);
 app.use(
     cors({
-        origin: FRONTEND_ORIGIN,
+        origin: (origin, callback) => {
+            callback(
+                null,
+                !origin || ALLOWED_ORIGINS.has(origin)
+            );
+        },
         credentials: true,
         methods: ["GET", "POST"],
         allowedHeaders: ["Content-Type"],
@@ -41,16 +51,22 @@ app.use("/api", (req, res, next) => {
 
 // Basic origin-based CSRF protection for this local demo.
 app.use("/api", (req, res, next) => {
-    const safeMethods = ["GET", "HEAD", "OPTIONS"];
+    const safeMethods = [
+        "GET",
+        "HEAD",
+        "OPTIONS"
+    ];
 
     if (safeMethods.includes(req.method)) {
         return next();
     }
 
-    if (req.get("origin") !== FRONTEND_ORIGIN) {
+    const origin = req.get("origin");
+
+    if (!ALLOWED_ORIGINS.has(origin)) {
         return res.status(403).json({
             success: false,
-            message: "Invalid request origin.",
+            message: "Request origin is not allowed."
         });
     }
 
@@ -75,6 +91,8 @@ app.use(
     sessionMiddleware,
     authRoutes
 );
+
+app.use("/api/background", backgroundRoutes);
 
 app.use((req, res) => {
     res.status(404).json({

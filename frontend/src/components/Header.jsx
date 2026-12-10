@@ -14,6 +14,7 @@ import DarkModeIcon from "@mui/icons-material/DarkMode";
 import WifiIcon from "@mui/icons-material/Wifi";
 import WifiOffIcon from "@mui/icons-material/WifiOff";
 import CodeIcon from "@mui/icons-material/Code";
+import PWAInstallButton from "./PWAInstallButton";
 
 import useThemeMode from "../hooks/useThemeMode";
 import useNetworkStatus from "../hooks/useNetworkStatus";

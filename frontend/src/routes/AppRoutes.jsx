@@ -17,6 +17,13 @@ import CacheStoragePage from "../pages/CacheStorage/index.jsx";
 import HttpOnlyCookiesPage from "../pages/HttpOnlyCookies/index.jsx";
 import AuthenticationPage from "../pages/Authentication/index.jsx";
 
+import ManifestPage from "../pages/Manifest";
+import ServiceWorkersPage from "../pages/ServiceWorkers";
+
+import BackgroundSyncPage from "../pages/BackgroundSync";
+import BackgroundFetchPage from "../pages/BackgroundFetch";
+import PeriodicSyncPage from "../pages/PeriodicSync";
+
 import { navigationItems } from "../config/navigation.js";
 
 const pageComponents = {
@@ -27,6 +34,11 @@ const pageComponents = {
     "/cache-storage": CacheStoragePage,
     "/http-only-cookies": HttpOnlyCookiesPage,
     "/authentication": AuthenticationPage,
+    "/manifest": ManifestPage,
+    "/service-workers": ServiceWorkersPage,
+    "/background-sync": BackgroundSyncPage,
+    "/background-fetch": BackgroundFetchPage,
+    "/periodic-sync": PeriodicSyncPage,
 };
 
 export default function AppRoutes() {
@@ -38,8 +50,7 @@ export default function AppRoutes() {
                 {navigationItems
                     .filter((item) => item.path !== "/")
                     .map((item) => {
-                        const PageComponent =
-                            pageComponents[item.path];
+                        const PageComponent = pageComponents[item.path];
 
                         return (
                             <Route
